@@ -50,7 +50,7 @@ Kirigami.ScrollablePage {
         }
         QQC2.CheckBox {
             id: blinkOnAttentionRequired
-            Kirigami.FormData.label: "Blink when attention required:\n(This will not work when highlights are disabled)"
+            Kirigami.FormData.label: "Blink when attention required:\n(This will not work when\nhighlights are disabled)"
             Kirigami.FormData.labelAlignment: Qt.AlignTop
         }
     }
