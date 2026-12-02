@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.components as PC3
+import QtQuick.Controls as QQC2
 
 Kirigami.ScrollablePage {
     property alias cfg_wrapOn: wrap.checked
@@ -17,15 +17,15 @@ Kirigami.ScrollablePage {
             Kirigami.FormData.isSection: true
             Kirigami.FormData.label: "Mouse Actions"
         }
-        PC3.CheckBox {
+        QQC2.CheckBox {
             Kirigami.FormData.label: i18n("Hovering reveals highlight:")
             id: hoveringShowsHighlight
         }
-        PC3.CheckBox {
+        QQC2.CheckBox {
             Kirigami.FormData.label: i18n("Hovering reveals tooltip:")
             id: hoveringShowsTooltip
         }
-        PC3.CheckBox {
+        QQC2.CheckBox {
             id: wrap
             Kirigami.FormData.label: i18n("Wraparound when scrolling:")
         }
@@ -36,20 +36,21 @@ Kirigami.ScrollablePage {
         }
         RowLayout {
             Kirigami.FormData.label: i18n("Animation Duration:")
-            PC3.Slider {
+            QQC2.Slider {
                 id: animTime
                 from: 0
                 to: 1000
                 stepSize: 10
                 live: true
+                Layout.fillWidth: true
             }
-            PC3.Label {
+            QQC2.Label {
                 text: animTime.value +"ms"
             }
         }
-        PC3.CheckBox {
+        QQC2.CheckBox {
             id: blinkOnAttentionRequired
-            Kirigami.FormData.label: "Blink when attention required:\n(This will not work when highlights are disabled)"
+            Kirigami.FormData.label: "Blink when attention required:\n(This will not work when\nhighlights are disabled)"
             Kirigami.FormData.labelAlignment: Qt.AlignTop
         }
     }
