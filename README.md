@@ -102,6 +102,15 @@ sudo apt-get -y install cmake build-essential \
   kwin-dev pkg-config libdrm-dev gettext
 ```
 
+### <u>Ubuntu 26.04</u>
+```
+sudo apt -y install cmake build-essential \
+  qt6-declarative-dev extra-cmake-modules \
+  qt6-base-dev libkf6i18n-dev libkf6service-dev \
+  libkf6windowsystem-dev plasma-workspace-dev libplasmaactivities-dev \
+  kwin-dev pkg-config libdrm-dev gettext plasma-sdk
+```
+
 > [!NOTE]
 > Running either the `dev.sh` or `install.sh` installs for the current user (no system-wide files) typically this is inside $HOME/.local/share/plasma/plasmoids
 

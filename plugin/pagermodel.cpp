@@ -75,11 +75,13 @@ PagerModel::Private::Private(PagerModel *q)
     }
 
     QObject::connect(virtualDesktopInfo, &VirtualDesktopInfo::numberOfDesktopsChanged, q, &PagerModel::shouldShowPagerChanged);
+#ifdef HAVE_PER_SCREEN_VIRTUAL_DESKTOPS
     QObject::connect(virtualDesktopInfo, &VirtualDesktopInfo::currentDesktopForScreenChanged, q, [this]() {
         if (pagerType == VirtualDesktops) {
             Q_EMIT this->q->currentPageChanged();
         }
     });
+#endif
 
     QObject::connect(activityInfo, &ActivityInfo::currentActivityChanged, q, [this]() {
         if (pagerType == VirtualDesktops && windowModels.count()) {
@@ -329,9 +331,13 @@ void PagerModel::setScreenGeometry(const QRect &geometry)
 int PagerModel::currentPage() const
 {
     if (d->pagerType == VirtualDesktops) {
+#ifdef HAVE_PER_SCREEN_VIRTUAL_DESKTOPS
         const QVariant currentDesktop = d->screenGeometry.isValid()
             ? d->virtualDesktopInfo->currentDesktopByScreenGeometry(d->screenGeometry)
             : d->virtualDesktopInfo->currentDesktop();
+#else
+        const QVariant currentDesktop = d->virtualDesktopInfo->currentDesktop();
+#endif
         return d->virtualDesktopInfo->desktopIds().indexOf(currentDesktop);
     } else {
         return d->activityInfo->runningActivities().indexOf(d->activityInfo->currentActivity());

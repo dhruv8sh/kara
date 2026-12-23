@@ -37,6 +37,11 @@ target_link_libraries(kara
 		PW::LibTaskManager
 )
 
+# Per-screen virtual desktops were added to LibTaskManager in Plasma 6.7 (6.6.90 is the 6.7 beta)
+if(LibTaskManager_VERSION VERSION_GREATER_EQUAL "6.6.90")
+    target_compile_definitions(kara PRIVATE HAVE_PER_SCREEN_VIRTUAL_DESKTOPS)
+endif()
+
 install(TARGETS kara
     DESTINATION ${KDE_INSTALL_LIBDIR}
 )
