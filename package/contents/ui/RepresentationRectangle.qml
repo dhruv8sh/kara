@@ -63,6 +63,13 @@ Rectangle {
         hoverEnabled: true
     }
 
+    // Not Qt.callLater(): it could still run after this item is destroyed and crash plasmashell
+    Timer {
+        id: updateTimer
+        interval: 0
+        onTriggered: Utils.updateTaskCount()
+    }
+
     TaskManager.TasksModel {
         id: tasksModel
         activity: activityInfo.currentActivity
@@ -70,9 +77,7 @@ Rectangle {
         filterByVirtualDesktop: true
         filterByActivity: true
         onCountChanged: {
-            Qt.callLater(function() {
-                Utils.updateTaskCount()
-            })
+            updateTimer.restart()
         }
     }
     Loader {

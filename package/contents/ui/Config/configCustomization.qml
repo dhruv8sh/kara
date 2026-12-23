@@ -46,7 +46,7 @@ Kirigami.ScrollablePage {
             id: defTextAltColor
             Kirigami.FormData.label: "Default Active Content:"
         }
-        PC3.CheckBox {
+        QQC2.CheckBox {
             id: pillDontChangeOp
             Kirigami.FormData.label: "Inactive pills don't change opacity:"
             visible: cfg_type == 0
@@ -64,7 +64,7 @@ Kirigami.ScrollablePage {
             Kirigami.FormData.label: "Default Highlight Color:"
             visible: cfg_type != 0
         }
-        PC3.CheckBox {
+        QQC2.CheckBox {
             id: semiHighlight
             Kirigami.FormData.label: "Semi-Highlight desktop with open windows:"
             visible: cfg_type != 0
@@ -76,7 +76,7 @@ Kirigami.ScrollablePage {
             onCheckedChanged: if(checked) semiHighlightOpacityFull.checked = false
             visible: cfg_type != 0
         }
-        PC3.CheckBox {
+        QQC2.CheckBox {
             id: semiHighlightOpacityFull
             enabled: !defSemiHighlightColor.checked
             Kirigami.FormData.label: "Do not alter opacity of custom\nsemi-highlight colors:"
@@ -102,7 +102,7 @@ Kirigami.ScrollablePage {
                 icon.name: "format-text-italic"
                 PC3.ToolTip{ text: "Italic text" }
             }
-            PC3.SpinBox {
+            QQC2.SpinBox {
                 id: activeFontSize
                 from: 6
                 to: 100
@@ -123,13 +123,13 @@ Kirigami.ScrollablePage {
                 icon.name: "format-text-italic"
                 PC3.ToolTip{ text: "Italic text" }
             }
-            PC3.SpinBox {
+            QQC2.SpinBox {
                 id: textSize
                 from: 6
                 to: 100
             }
         }
-        PC3.CheckBox {
+        QQC2.CheckBox {
             visible: cfg_type == 1
             id: asteriskCheck
             Kirigami.FormData.label: "Add asterisk(*) for desktops with active window:"
