@@ -63,17 +63,32 @@ Rectangle {
         hoverEnabled: true
     }
 
+    function updateTaskCount() {
+        let windows = 0;
+        let hasDemanding = false;
+        for (var i = 0; i < tasksModel.count; i++) {
+            const currentTask = tasksModel.index(i, 0);
+            if (currentTask === undefined) continue;
+            const taskVirtualDesktops = tasksModel.data(currentTask, virtualDesktopsRole) || [];
+            const isOnThisDesktop = taskVirtualDesktops.includes(virtualDesktopInfo.desktopIds[pos]);
+            if (tasksModel.data(currentTask, isWindow) && isOnThisDesktop) {
+                windows += 1;
+                if (tasksModel.data(currentTask, demandsAttentionRole)) {
+                    hasDemanding = true;
+                }
+            }
+        }
+        taskCount = windows;
+        hasDemandingWindow = hasDemanding;
+    }
+
     TaskManager.TasksModel {
         id: tasksModel
         activity: activityInfo.currentActivity
         virtualDesktop: virtualDesktopInfo.desktopIds[pos]
         filterByVirtualDesktop: true
         filterByActivity: true
-        onCountChanged: {
-            Qt.callLater(function() {
-                Utils.updateTaskCount()
-            })
-        }
+        onCountChanged: Qt.callLater(reptRect.updateTaskCount)
     }
     Loader {
         id: reptLoader
